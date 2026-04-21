@@ -1,5 +1,12 @@
-import { currentUser } from "@clerk/nextjs/server";
+/**
+ * Get current authenticated user
+ * Uses manual authentication system
+ */
 
-export async function getCurrentUser() {
-  return await currentUser();
+import { getCurrentUser as getManualCurrentUser, User } from '@/lib/auth';
+
+export type { User };
+
+export async function getCurrentUser(): Promise<User | null> {
+  return await getManualCurrentUser();
 }

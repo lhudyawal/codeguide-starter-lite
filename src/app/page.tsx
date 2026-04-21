@@ -1,6 +1,6 @@
 "use client";
 
-import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { useState, useEffect } from "react";
 import Chat from "@/components/chat";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,11 +9,45 @@ import {
   Database,
   Shield,
   ExternalLink,
+  Building2,
+  ArrowRight,
+  LogIn,
+  UserPlus,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Image from "next/image";
+import Link from "next/link";
+
+interface User {
+  id: string;
+  email: string;
+  full_name?: string | null;
+  role: 'admin' | 'assessor' | 'user';
+}
 
 export default function Home() {
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Fetch current user session
+    fetch('/api/auth/session')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.user) {
+          setUser(data.user);
+        } else {
+          setUser(null);
+        }
+      })
+      .catch((error) => {
+        console.error('Error fetching session:', error);
+        setUser(null);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
@@ -22,18 +56,37 @@ export default function Home() {
         <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
-            <SignedOut>
-              <SignInButton>
+            {!user && !isLoading && (
+              <Link href="/sign-in">
                 <Button size="sm" className="text-xs sm:text-sm">
+                  <LogIn className="w-3 h-3 mr-1" />
                   Sign In
                 </Button>
-              </SignInButton>
-            </SignedOut>
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
+              </Link>
+            )}
+            {user && !isLoading && (
+              <Link href="/dashboard">
+                <Button size="sm" variant="outline" className="text-xs sm:text-sm">
+                  <Building2 className="w-3 h-3 mr-1" />
+                  Dashboard
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
+
+        {/* e-HCDP Quick Access - Only for signed in users */}
+        {user && !isLoading && (
+          <div className="mb-8">
+            <Link href="/dashboard">
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white shadow-lg">
+                <Building2 className="mr-2 h-5 w-5" />
+                Open e-HCDP Dashboard
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
+        )}
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-4">
           <Image
@@ -62,31 +115,6 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-          {/* Clerk */}
-          <div className="text-center p-3 sm:p-4 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/10 dark:to-indigo-900/10">
-            <div className="flex justify-center mb-3">
-              <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-blue-500" />
-            </div>
-            <div className="font-semibold mb-2 text-sm sm:text-base">
-              Clerk Auth
-            </div>
-            <div className="text-xs text-muted-foreground mb-2">
-              <div className="font-mono bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded mb-1">NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</div>
-              <div className="font-mono bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded">CLERK_SECRET_KEY</div>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() =>
-                window.open("https://dashboard.clerk.com", "_blank")
-              }
-              className="w-full text-xs sm:text-sm"
-            >
-              <ExternalLink className="w-3 h-3 mr-1" />
-              Dashboard
-            </Button>
-          </div>
-
           {/* Supabase */}
           <div className="text-center p-3 sm:p-4 rounded-lg bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/10 dark:to-emerald-900/10">
             <div className="flex justify-center mb-3">
@@ -150,11 +178,11 @@ export default function Home() {
         </div>
 
         {/* Chat Section */}
-        <SignedIn>
+        {user && !isLoading && (
           <div className="mt-6 sm:mt-8">
             <Chat />
           </div>
-        </SignedIn>
+        )}
       </main>
     </div>
   );
