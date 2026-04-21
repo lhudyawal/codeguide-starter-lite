@@ -128,7 +128,7 @@ export default function Home() {
           <div className="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 px-4 py-1.5 rounded-full mb-6">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
             <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
-              Aplikasi Resmi Pemerintah Kabupaten Malang
+              
             </span>
           </div>
 
@@ -177,17 +177,14 @@ export default function Home() {
               <div className="text-sm text-muted-foreground">Data Pegawai</div>
             </div>
             <div className="text-center p-4">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600">150+</div>
+              <div className="text-2xl sm:text-3xl font-bold text-blue-600">70+</div>
               <div className="text-sm text-muted-foreground">Unit Kerja</div>
             </div>
             <div className="text-center p-4">
               <div className="text-2xl sm:text-3xl font-bold text-blue-600">50+</div>
               <div className="text-sm text-muted-foreground">Kompetensi</div>
             </div>
-            <div className="text-center p-4">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600">100%</div>
-              <div className="text-sm text-muted-foreground">Integrasi SIMPEG</div>
-            </div>
+            
           </div>
         </div>
       </section>
