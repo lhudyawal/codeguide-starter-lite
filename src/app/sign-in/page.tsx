@@ -185,15 +185,7 @@ function SignInForm() {
         </form>
 
         {/* Demo Credentials */}
-        <div className="mt-6 p-4 bg-muted rounded-lg">
-          <p className="text-sm font-medium mb-2">Demo Credentials:</p>
-          <p className="text-xs text-muted-foreground">
-            Email: <code className="bg-background px-1 py-0.5 rounded">admin@ehcdp.local</code>
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Password: <code className="bg-background px-1 py-0.5 rounded">admin123</code>
-          </p>
-        </div>
+        
 
         {/* Sign Up Link */}
         <div className="mt-6 text-center text-sm text-muted-foreground">
